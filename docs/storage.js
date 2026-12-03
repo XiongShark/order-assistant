@@ -1,4 +1,4 @@
-import { createOrder, newDraft, updateOrder } from "./orders.js";
+import { createOrder, menu, newDraft, updateOrder } from "./orders.js";
 
 const DATABASE = `order-assistant:${new URL("./", import.meta.url).pathname}`;
 let connection;
@@ -69,7 +69,7 @@ export function loadCounter() {
       resultOf(transaction.objectStore("register").get("counter")),
       resultOf(transaction.objectStore("orders").getAll()),
     ]);
-    return { draft: register.draft, orders };
+    return { draft: register.draft, orders, catalog: register.catalog ?? menu };
   });
 }
 
@@ -78,9 +78,21 @@ export function editDraft(draftId, edit) {
     const store = transaction.objectStore("register");
     const register = await resultOf(store.get("counter"));
     if (register.draft.id !== draftId) throw new StaleStateError();
-    edit(register.draft);
+    edit(register.draft, register.catalog ?? menu);
     await resultOf(store.put(register, "counter"));
     return register.draft;
+  });
+}
+
+export function editCatalog(edit) {
+  return runTransaction(["register"], "readwrite", async (transaction) => {
+    const store = transaction.objectStore("register");
+    const register = await resultOf(store.get("counter"));
+    const catalog = register.catalog ?? menu.map((item) => ({ ...item }));
+    edit(catalog);
+    register.catalog = catalog;
+    await resultOf(store.put(register, "counter"));
+    return catalog;
   });
 }
 

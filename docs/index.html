@@ -2,6 +2,7 @@
 <html lang="zh-CN">
   <head>
     <meta charset="utf-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; worker-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="theme-color" content="#123c34">
     <meta name="description" content="在手机上点餐、算价、叫号和登记出餐。">
@@ -13,7 +14,10 @@
     <header class="site-header">
       <div class="frame brand-bar">
         <div class="brand"><h1>点餐助手</h1></div>
-        <span class="connection" id="connection" role="status">正在准备</span>
+        <div class="brand-tools">
+          <span class="connection" id="connection" role="status">正在准备</span>
+          <button type="button" class="manage-menu" id="manage-menu" data-action="tab" data-tab="catalog">管理菜单</button>
+        </div>
       </div>
     </header>
     <div class="navigation">
@@ -21,6 +25,7 @@
         <button type="button" data-action="tab" data-tab="menu" aria-current="page">点餐</button>
         <button type="button" data-action="tab" data-tab="pending">未交付 <span class="counter" id="pending-count">0</span></button>
         <button type="button" data-action="tab" data-tab="history">已交付</button>
+        <button type="button" data-action="tab" data-tab="sales">统计</button>
       </nav>
     </div>
     <main class="frame main" id="main" aria-busy="true">
@@ -37,12 +42,31 @@
         </div>
         <div id="history-orders"></div>
       </section>
+      <section id="sales" aria-labelledby="sales-title" hidden>
+        <div class="section-top">
+          <h2 id="sales-title">销售统计</h2>
+          <div class="sales-date">
+            <button type="button" class="secondary" data-action="sales-today">今天</button>
+            <label><span class="visually-hidden">统计日期</span><input type="date" id="sales-date"></label>
+          </div>
+        </div>
+        <div id="sales-content"></div>
+      </section>
+      <section id="catalog" aria-labelledby="catalog-title" hidden>
+        <div class="section-top">
+          <h2 id="catalog-title">菜单管理</h2>
+          <button type="button" class="primary" data-action="create-dish">新增菜品</button>
+        </div>
+        <label class="catalog-search"><span class="visually-hidden">搜索菜名</span><input id="catalog-search" type="search" placeholder="搜索菜名" autocomplete="off"></label>
+        <div id="catalog-list" class="catalog-list"></div>
+      </section>
     </main>
     <div class="checkout" id="checkout" hidden>
       <div class="frame checkout-inner">
         <button class="cart-button" type="button" data-action="cart" aria-haspopup="dialog">
           <span id="cart-label">本单 · 0 件</span><strong id="cart-total">¥0</strong>
         </button>
+        <button class="secondary pack-shortcut" id="pack-shortcut" type="button" data-action="cart" aria-haspopup="dialog" disabled>打包</button>
         <div class="checkout-save">
           <span id="save-hint" hidden>现给菜交完再保存</span>
           <button class="primary save-button" type="button" data-action="save" disabled>保存并下一单</button>
@@ -51,6 +75,11 @@
     </div>
     <dialog id="cart-dialog" aria-labelledby="cart-title">
       <div class="dialog-top"><h2 id="cart-title">本单</h2><button type="button" class="secondary" data-action="close-cart">关闭</button></div>
+      <div class="pack-controls" role="group" aria-label="打包方式">
+        <button type="button" data-action="pack-mode" data-mode="dine">全堂食</button>
+        <button type="button" data-action="pack-mode" data-mode="pack">全打包</button>
+        <button type="button" data-action="pack-mode" data-mode="mixed">部分打包</button>
+      </div>
       <div class="cart-lines" id="cart-lines"></div>
       <div class="dialog-bottom">
         <p class="cart-note">先把现给的菜交到客人手里，再保存。</p>
@@ -60,6 +89,27 @@
           <button type="button" class="primary save-button" data-action="save" disabled>保存并下一单</button>
         </div>
       </div>
+    </dialog>
+    <dialog id="dish-dialog" aria-labelledby="dish-editor-title">
+      <div class="dialog-top"><h2 id="dish-editor-title">编辑菜品</h2><button type="button" class="secondary" data-action="close-dish">关闭</button></div>
+      <form id="dish-form" class="dish-form">
+        <label>菜名<input name="dishName" required minlength="1" maxlength="40" autocomplete="off"></label>
+        <div class="form-pair">
+          <label>单价（元）<input name="price" type="number" min="0" max="9999.99" step="0.01" inputmode="decimal" required></label>
+          <label>单位<select name="unit"><option>份</option><option>杯</option><option>碗</option><option>个</option></select></label>
+        </div>
+        <div class="form-pair">
+          <label>分类<select name="category"></select></label>
+          <label>规格（选填）<input name="detail" maxlength="24" autocomplete="off" placeholder="如 60 克"></label>
+        </div>
+        <label class="check-field"><input type="checkbox" name="waits">默认需要等候</label>
+        <label class="check-field"><input type="checkbox" name="active">在点餐菜单上架</label>
+        <p class="cart-feedback" id="dish-feedback" role="status"></p>
+        <div class="dialog-actions">
+          <button type="button" class="text-button delete-dish" id="delete-dish" data-action="delete-dish">删除菜品</button>
+          <button type="submit" class="primary">保存菜品</button>
+        </div>
+      </form>
     </dialog>
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <noscript>请在浏览器中启用 JavaScript 后打开柜台。</noscript>
