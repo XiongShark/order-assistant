@@ -4,6 +4,12 @@
 
 一个适合单台柜台设备的手机网页。点菜后自动合计，保存后生成取餐号，适合小吃店、快餐店、饮品店和其他柜台点餐场景。
 
+## 手机界面
+
+| 点餐 | 部分打包 | 取餐队列 |
+| :---: | :---: | :---: |
+| <a href="screenshots/ordering.png"><img src="screenshots/ordering.png" width="220" alt="点餐菜单、份数按钮和底部实时合计"></a> | <a href="screenshots/partial-takeaway.png"><img src="screenshots/partial-takeaway.png" width="220" alt="两份春卷分别选择一份堂食和一份打包"></a> | <a href="screenshots/pickup-queue.png"><img src="screenshots/pickup-queue.png" width="220" alt="未交付队列按取餐号显示堂食和打包菜品的待做、待领取状态"></a> |
+
 ## 柜台使用
 
 1. **点餐**。点菜名加一份，用「＋」「－」改数量。先交付现给的菜，再点「保存并下一单」。
@@ -32,8 +38,8 @@ node --test
 
 `docs/` 可以直接发布到 HTTPS 静态托管，包括 GitHub Pages 的 `main` 分支下的 `/docs`。
 
-## 开发过程
+## 产品与开发
 
-查看[开发记录](DEVELOPMENT.md)，或在 Git 提交历史里查看各阶段实现。
+查看[产品需求文档（PRD）](PRD.md)了解现场痛点、方案取舍和试用验证计划。[开发记录](DEVELOPMENT.md)和 Git 提交历史记录各阶段实现。
 
 本仓库暂未附加开源许可证。
