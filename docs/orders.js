@@ -6,13 +6,22 @@ export const categories = [
 ];
 
 export const menu = [
-  { id: "rice", name: "白米饭", category: "staple", price: 3 },
-  { id: "tomato-noodles", name: "番茄面", category: "staple", price: 18, unit: "碗" },
-  { id: "greens", name: "清炒时蔬", category: "sides", price: 14 },
-  { id: "braised-egg", name: "卤蛋", category: "sides", price: 4, unit: "个" },
-  { id: "lemon-tea", name: "柠檬茶", category: "sides", price: 8, unit: "杯" },
-  { id: "fries", name: "薯条", category: "made-to-order", price: 11, waits: true },
-  { id: "chicken-bites", name: "炸鸡块", category: "made-to-order", price: 17, waits: true },
+  { id: "congee", name: "苏式桂花糖粥", category: "staple", price: 9 },
+  { id: "gorgon", name: "糖水鸡头米", detail: "60 克", category: "staple", price: 24 },
+  { id: "red-bean", name: "赤豆糊圆子", category: "staple", price: 9 },
+  { id: "taro", name: "桂花酒酿芋圆", category: "staple", price: 13 },
+  { id: "mung-bean", name: "苏式冰镇绿豆汤", unit: "杯", category: "staple", price: 12 },
+  { id: "rice", name: "米饭", category: "staple", price: 2 },
+  { id: "chicken-feet", name: "卤鸡爪", category: "sides", price: 15 },
+  { id: "duck-intestine", name: "藤椒鸭板肠", category: "sides", price: 18 },
+  { id: "tofu", name: "卤汁豆腐丝", category: "sides", price: 10 },
+  { id: "pork-trotter", name: "老卤猪蹄", category: "sides", price: 20 },
+  { id: "beef", name: "香辣牛杂", category: "sides", price: 28 },
+  { id: "bamboo", name: "红油笋片", category: "sides", price: 12 },
+  { id: "duck-wing", name: "麻辣鸭中翅", category: "sides", price: 12 },
+  { id: "duck-collar", name: "秘制鸭锁骨", category: "sides", price: 19 },
+  { id: "lotus", name: "椒盐藕盒", category: "made-to-order", price: 15, waits: true },
+  { id: "spring-roll", name: "手打春卷", category: "made-to-order", price: 16, waits: true },
 ];
 
 export const menuById = new Map(menu.map((item) => [item.id, item]));

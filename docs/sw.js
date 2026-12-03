@@ -1,6 +1,6 @@
 // Change the cache name when publishing changes to these files.
 const PREFIX = `order-assistant:${new URL(self.registration.scope).pathname}:`;
-const CACHE = `${PREFIX}v4`;
+const CACHE = `${PREFIX}v5`;
 // Cache the directory URL for hosts that redirect index.html.
 const SHELL = "./";
 const ASSETS = ["./styles.css", "./app.js", "./orders.js", "./storage.js"];
