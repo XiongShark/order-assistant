@@ -8,6 +8,8 @@
 
 ## 产品展示
 
+**[在线体验点餐助手 ↗](https://xiongshark.github.io/order-assistant/)**
+
 ![点餐助手现有界面，展示部分打包、分批交付和营业统计](screenshots/flow/overview.png)
 
 ## 核心功能
