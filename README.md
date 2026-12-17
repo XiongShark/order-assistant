@@ -8,9 +8,11 @@
 
 ## 产品展示
 
-**[在线体验点餐助手 ↗](https://xiongshark.github.io/order-assistant/)**
+**[在线体验点餐助手 ↗](https://xiongshark.github.io/order-assistant/)**　·　安卓版 1.2.3　·　模拟订单
 
-![点餐助手现有界面，展示部分打包、分批交付和营业统计](screenshots/flow/overview.png)
+![点餐助手 1.2.3，部分打包、分批交付和已交付订单查询](screenshots/flow/v1.2.3-orders.png)
+
+![点餐助手 1.2.3，撤销出餐、退菜与免单、改单后的营业统计](screenshots/flow/v1.2.3-adjustments.png)
 
 ## 核心功能
 
