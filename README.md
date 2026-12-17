@@ -8,7 +8,7 @@
 
 ## 产品展示
 
-**[在线体验点餐助手 ↗](https://xiongshark.github.io/order-assistant/)**　·　安卓版 1.2.3　·　模拟订单
+**[在线体验点餐助手 ↗](https://xiongshark.github.io/order-assistant/)**　
 
 ![点餐助手 1.2.3，部分打包、分批交付和已交付订单查询](screenshots/flow/v1.2.3-orders.png)
 
