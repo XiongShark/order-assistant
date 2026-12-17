@@ -1,5 +1,9 @@
 # 点餐助手
 
+**[下载手机交互演示](https://github.com/XiongShark/order-assistant/raw/refs/heads/main/docs/demo/index.html)**　·　[查看演示源码](docs/demo/index.html)
+
+用浏览器打开下载的 HTML 文件即可试用。可以先点一份春卷，保存后在「未交付」里跟进出餐，再到「统计」查看营业额和菜品销量。演示使用模拟订单，刷新后恢复初始数据。
+
 **[在线试玩 · 手机直接打开](https://aurora-horizon-sapphire.pagey.site/)**
 
 一个适合单台柜台设备的手机网页。点菜后自动合计，保存后生成取餐号，适合小吃店、快餐店、饮品店和其他柜台点餐场景。
